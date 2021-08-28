@@ -64,5 +64,31 @@ Functional data structures są _persistent_ tzn. operacje na strukturze nie mody
 ## Algebraic data type
 _Algebraic data type_ to typ danych w pełni zdefiniowany przez jeden lub więcej data constructors. Przykładem mogą być `Option (Some, None)` i `Either (Left, Right)`.
 
+# Strict vs non-strict
+Jeśli argument jest _strict_ to jego wartość ewaluowana jest od razu. Dla non-strict funkcja może zdecydować, że argumentu nie trzeba ewaluować, optymalizując wywołanie. Przykładem non-strict jest operator `&&` - w wyrażeniu `a && b` `b` będzie ewaluowane tylko wtedy, gdy `a` jest `true`. Argumenty strict i non-strict można też zawrzeć bezpośrednio w kodzie metody.
+
+```scala
+def maybeTwice(b: Boolean, i: => Int) = 
+    if (b) i+i else 0
+```
+
+W powyższym przykładzie `b` jest strict, a `i` non-strict. Koncepcja non-strict pozwala tworzyć takie koncepcje jak np. nieskończone strumienie.
+
+Często w przypadku non-strict wartości warto cache'ować dla poprawienia wydajności. Technika ta nazywa się `memoization`.
+
+```scala
+def maybeTwice2(b: Boolean, i: => Int) = {
+    lazy val j = i
+    if (b) j+j else 0
+  }
+```
+
+## Separation of concerns
+_Separation of concerns_ oznacza rozdział opisu obliczeń od ich wykonywania. To pozwala na zdefiniowanie "większego" wyrażenia niż potrzebujemy.
+
+```scala
+val ones: LazyList[Int] = 1 #:: ones // 1, 1, 1, ...
+```
+
 # Wariancja
 TODO
