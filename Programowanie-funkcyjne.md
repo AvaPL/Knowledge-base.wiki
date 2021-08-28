@@ -90,5 +90,14 @@ _Separation of concerns_ oznacza rozdział opisu obliczeń od ich wykonywania. T
 val ones: LazyList[Int] = 1 #:: ones // 1, 1, 1, ...
 ```
 
+# Funkcyjny stan
+Programowanie funkcyjne zakłada, że wywoływanie metod na obiekcie nie zmienia jego stanu. Co za tym idzie standardowe rozwiązania takie jak `scala.util.Random` nie są funkcyjne, bo opierają się na wewnętrznym stanie obiektu - każde wywołanie np. `nextInt` zwraca inny wynik. W podejściu funkcyjnym rozwiązane jest to poprzez zwrócenie dwóch elementów - wartości i nowego stanu. Funkcje tego typu nazywa się _state actions_ lub _state transitions_.
+
+```scala
+trait Random{
+  def nextInt: (Int, Random)
+}
+```
+
 # Wariancja
 TODO
