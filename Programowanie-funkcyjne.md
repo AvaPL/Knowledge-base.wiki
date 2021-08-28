@@ -10,7 +10,7 @@ Programowanie funkcyjne zakłada, że każdy fragment kodu jest funkcją tzn. za
 ## Referential transparency
 _Referential transparency_ mówi, że każde wyrażenie możemy zastąpić jego wynikiem i nie zmieni to znaczenia programu. Przykładowo, `2 + 3` można zawsze zastąpić przez `5`. Ta zamienność nazywa się _substitution model_.
 
-## Funkcje
+# Funkcje
 _Higher-order functions_ - funkcje, które przyjmują/zwracają inne funkcje.
 
 _Monomorphic functions_ - funkcje, które operują tylko na jednym typie danych np. List[String].
@@ -40,7 +40,7 @@ _Variadic function_ - funkcja, która przyjmuje nieokreśloną ilość argument�
 def apply[A](as: A*): List[A]
 ```
 
-## Functional data structure
+# Functional data structure
 _Functional data structure_ jest strukturą danych, która z założenia jest immutable. Przykładowo `List` jest taką strukturą, dodanie elementu tworzy nowy obiekt, zamiast modyfikować poprzedni. Struktury te często są definiowane z pomocą _data constructors_.
 
 ```scala
@@ -51,7 +51,7 @@ case class Branch[A](left: Tree[A], right: Tree[A]) extends Tree[A]
 
 Functional data structure można przekazywać pomiędzy wieloma klasami, metodami itp. bez kopiowania, ponieważ jest pewność, że struktura nie ulegnie zmianie (immutability).
 
-### Data sharing
+## Data sharing
 Immutable data structure wykorzystuje mechanizm _data sharing_, który oznacza wspóldzielenie elementów immutable pomiędzy strukturami.
 
 ```scala
