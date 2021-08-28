@@ -62,7 +62,7 @@ val list123 = 1 :: list23 // list123 jest nowym obiektem, ale nie kopiuje list23
 Functional data structures są _persistent_ tzn. operacje na strukturze nie modyfikują istniejących już referencji do struktury. Pozwala to na np. bezpieczne operacje współbieżne.
 
 ## Algebraic data type
-Algebraic data type to typ danych w pełni zdefiniowany przez jeden lub więcej data constructors. Przykładem mogą być `Option (Some, None)` i `Either (Left, Right)`.
+_Algebraic data type_ to typ danych w pełni zdefiniowany przez jeden lub więcej data constructors. Przykładem mogą być `Option (Some, None)` i `Either (Left, Right)`.
 
 # Variance
 TODO
