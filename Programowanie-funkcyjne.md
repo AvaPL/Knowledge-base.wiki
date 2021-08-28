@@ -64,5 +64,5 @@ Functional data structures są _persistent_ tzn. operacje na strukturze nie mody
 ## Algebraic data type
 _Algebraic data type_ to typ danych w pełni zdefiniowany przez jeden lub więcej data constructors. Przykładem mogą być `Option (Some, None)` i `Either (Left, Right)`.
 
-# Variance
+# Wariancja
 TODO
