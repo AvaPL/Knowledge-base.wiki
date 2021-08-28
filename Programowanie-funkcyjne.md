@@ -33,3 +33,36 @@ _Function composition_ - rezultat jednej funkcji jest aplikowany do drugiej funk
 def compose[A,B,C](f: A => B, g: B => C): A => C = 
     f.andThen(g)
 ```
+
+_Variadic function_ - funkcja, która przyjmuje nieokreśloną ilość argumentów.
+
+```scala
+def apply[A](as: A*): List[A]
+```
+
+## Functional data structure
+_Functional data structure_ jest strukturą danych, która z założenia jest immutable. Przykładowo `List` jest taką strukturą, dodanie elementu tworzy nowy obiekt, zamiast modyfikować poprzedni. Struktury te często są definiowane z pomocą _data constructors_.
+
+```scala
+sealed trait Tree[+A]
+case class Leaf[A](value: A) extends Tree[A]
+case class Branch[A](left: Tree[A], right: Tree[A]) extends Tree[A]
+```
+
+Functional data structure można przekazywać pomiędzy wieloma klasami, metodami itp. bez kopiowania, ponieważ jest pewność, że struktura nie ulegnie zmianie (immutability).
+
+### Data sharing
+Immutable data structure wykorzystuje mechanizm _data sharing_, który oznacza wspóldzielenie elementów immutable pomiędzy strukturami.
+
+```scala
+val list23 = List(2, 3)
+val list123 = 1 :: list23 // list123 jest nowym obiektem, ale nie kopiuje list23 tylko go współdzieli
+```
+
+Functional data structures są _persistent_ tzn. operacje na strukturze nie modyfikują istniejących już referencji do struktury. Pozwala to na np. bezpieczne operacje współbieżne.
+
+## Algebraic data type
+Algebraic data type to typ danych w pełni zdefiniowany przez jeden lub więcej data constructors. Przykładem mogą być `Option (Some, None)` i `Either (Left, Right)`.
+
+# Variance
+TODO
