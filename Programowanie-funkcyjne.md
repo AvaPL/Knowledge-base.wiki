@@ -99,5 +99,57 @@ trait Random{
 }
 ```
 
+# Wzorce programowania funkcyjnego
+
+Wzorce w programowaniu funkcyjnym są zdefiniowane w pełni przez ich algebrę. Algebra to operacje, które dany wzorzec wspiera oraz prawa, które spełnia. Wzorce te nazywa się _purely algebraic_. Poniższe definicje są zgodne z [Cats](https://typelevel.org/cats/).
+
+Każdy z wzorców jest jedynie algebrą. Przykładowo na pytanie "czym jest monoid?" można odpowiedzieć jedynie tyle, że jest zbiorem operacji i praw, które go definiują.
+
+## Semigroup
+
+```scala
+trait Semigroup[A] {
+  def combine(x: A, y: A): A
+}
+```
+### Prawa
+
+_Associativity_:
+```
+combine(x, combine(y, z)) = combine(combine(x, y), z)
+```
+
+### Przykład
+
+```scala
+val intAdditionSemigroup: Semigroup[Int] = new Semigroup[Int] {
+  def combine(x: Int, y: Int): Int = x + y
+}
+```
+
+## Monoid
+
+```scala
+trait Monoid[A] extends Semigroup[A] {
+  def empty: A
+}
+```
+
+### Prawa
+
+Operacja z elementem neutralnym:
+```
+combine(x, empty) = combine(empty, x) = x
+```
+
+### Przykład
+
+```scala
+val intAdditionMonoid: Monoid[Int] = new Monoid[Int] {
+  def empty: Int = 0
+  def combine(x: Int, y: Int): Int = x + y
+}
+```
+
 # Wariancja
 TODO
