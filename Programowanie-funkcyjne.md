@@ -105,28 +105,6 @@ Wzorce w programowaniu funkcyjnym są zdefiniowane w pełni przez ich algebrę. 
 
 Każdy z wzorców jest jedynie algebrą. Przykładowo na pytanie "czym jest monoid?" można odpowiedzieć jedynie tyle, że jest zbiorem operacji i praw, które go definiują.
 
-## Semigroup
-
-```scala
-trait Semigroup[A] {
-  def combine(x: A, y: A): A
-}
-```
-### Prawa
-
-_Associativity_:
-```
-combine(x, combine(y, z)) = combine(combine(x, y), z)
-```
-
-### Przykład
-
-```scala
-val intAdditionSemigroup: Semigroup[Int] = new Semigroup[Int] {
-  def combine(x: Int, y: Int): Int = x + y
-}
-```
-
 ## Monoid
 
 ```scala
@@ -142,6 +120,11 @@ Operacja z elementem neutralnym:
 combine(x, empty) = combine(empty, x) = x
 ```
 
+_Associativity_:
+```
+combine(x, combine(y, z)) = combine(combine(x, y), z)
+```
+
 ### Przykład
 
 ```scala
@@ -149,6 +132,105 @@ val intAdditionMonoid: Monoid[Int] = new Monoid[Int] {
   def empty: Int = 0
   def combine(x: Int, y: Int): Int = x + y
 }
+```
+
+## Functor
+
+```scala
+trait Functor[F[_]] {
+  def map[A, B](fa: F[A])(f: A => B): F[B]
+}
+```
+
+### Prawa
+
+_Composition_:
+```
+fa.map(f).map(g) = fa.map(f.andThen(g))
+```
+
+_Identity_:
+```
+fa.map(x => x) = fa
+```
+
+### Przykład
+
+```scala
+val functorForOption: Functor[Option] = new Functor[Option] {
+  def map[A, B](fa: Option[A])(f: A => B): Option[B] = fa match {
+    case None    => None
+    case Some(a) => Some(f(a))
+  }
+}
+```
+
+## Applicative
+
+```scala
+trait Applicative[F[_]] extends Functor[F] {
+  def ap[A, B](ff: F[A => B])(fa: F[A]): F[B]
+
+  def pure[A](a: A): F[A]
+
+  override def map[A, B](fa: F[A])(f: A => B): F[B] = ap(pure(f))(fa)
+}
+```
+
+### Prawa
+
+> Poniższe prawa wykorzystują metodę `product`.
+> 
+> ```scala
+> def product[A, B](fa: F[A], fb: F[B]): F[(A, B)] = ap(map(fb)(b => (a: A) => (a, b))(fa)
+> ```
+> 
+> Zakładają również, że `~` oznacza równość "przybliżoną", np. `(a, (b, c)) ~ ((a, b), c)`, `(a, ()) ~ a`.
+
+Associativity:
+
+```
+fa.product(fb).product(fc) ~ fa.product(fb.product(fc))
+```
+
+Identity:
+
+```
+pure(()).product(fa) ~ fa.product(pure(())) ~ fa
+```
+
+### Przykład
+
+```scala
+val applicativeForOption: Applicative[Option] = new Applicative[Option] {
+  def ap[A, B](ff: Option[A => B])(fa: Option[A]): Option[B] = (ff, fa) match {
+    case (Some(f), Some(a)) => Some(f(a))
+    case _ => None
+  }
+  
+  def pure[A](a: A): Option[A] = Some(a)
+}
+```
+
+## Monad
+
+```scala
+trait Monad[F[_]] extends Applicative[F] {
+  def flatMap[A, B](fa: F[A])(f: A => F[B]): F[B]
+}
+```
+
+### Prawa
+
+Associativity:
+```
+x.flatMap(f).flatMap(g) = x.flatMap(a => f(a).flatMap(g))
+```
+
+Identity:
+```
+flatMap(x)(pure) = x
+flatMap(pure(y))(f) = f(y)
 ```
 
 # Wariancja
