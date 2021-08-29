@@ -255,6 +255,8 @@ Zawsze jest możliwe, aby z funkcji impure wydzielić "rdzeń", który jest pure
 
 # Variance
 
+![](https://i.stack.imgur.com/W879X.png)
+
 ## Covariance
 
 Dla klasy `List[+T]`, uczynienie `T` kowariantnym oznacza, że dla dwóch typów `A` i `B`, gdzie `B` jest podtypem `A`, `List[B]` jest podtypem `List[A]`.
@@ -318,7 +320,7 @@ printMyCat(CatPrinter, Cat("Boots"))
 printMyCat(AnimalPrinter, Cat("Boots"))
 ```
 
-Skoro `Printer[Animal]` wie jak wypisać dowolny `Animal`, na pewno wie też jak wypisać `Cat`. Printer jest w tym momencie typem, który konsumuje obiekty (consumer).
+Skoro `Printer[Animal]` wie jak wypisać dowolny `Animal`, na pewno wie też jak wypisać `Cat`. Funkcja `printMyCat` przyjmująca argument typu `Printer[Cat]` może przyjąć na wejście `Printer[Animal]`, ponieważ jest on podtypem `Printer[Cat]`. `Printer` jest w tym momencie typem, który konsumuje obiekty (consumer).
 
 ## Invariance
 
