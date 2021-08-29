@@ -233,5 +233,93 @@ flatMap(x)(pure) = x
 flatMap(pure(y))(f) = f(y)
 ```
 
-# Wariancja
-TODO
+# I/O effects
+
+I/O w programowaniu funkcyjnym realizuje się za pomocą _effects_. Effect to kod, który nie ma side effects, ale opisuje jak taki side effect wykonać.
+
+```scala
+sealed trait IO[A] {
+  def run: A
+}
+object ReadLine extends IO[String] { 
+  def run: String = readLine
+}
+case class PrintLine(msg: String) extends IO[Unit] {
+  def run: Unit = println(msg)
+}
+```
+
+W powyższym przykładzie `IO` to effect. `run` to _interpreter_, który wywołuje side effect, w tym przypadku odczyt/zapis do konsoli. Bez wywołania `run` kod z użyciem IO jest w pełni pure.
+
+Zawsze jest możliwe, aby z funkcji impure wydzielić "rdzeń", który jest pure oraz dwie funkcje impure - jedną dostarczającą wejście rdzenia i drugą, która robi coś z wyjściem rdzenia.
+
+# Variance
+
+## Covariance
+
+Dla klasy `List[+T]`, uczynienie `T` kowariantnym oznacza, że dla dwóch typów `A` i `B`, gdzie `B` jest podtypem `A`, `List[B]` jest podtypem `List[A]`.
+
+### Przykład
+
+```scala
+trait Animal {
+  def name: String
+}
+case class Cat(name: String) extends Animal
+case class Dog(name: String) extends Animal
+```
+
+```scala
+def printAnimalNames(animals: List[Animal]): Unit =
+  animals.foreach {
+    animal => println(animal.name)
+  }
+
+val cats: List[Cat] = List(Cat("Whiskers"), Cat("Tom"))
+val dogs: List[Dog] = List(Dog("Fido"), Dog("Rex"))
+
+// prints: Whiskers, Tom
+printAnimalNames(cats)
+
+// prints: Fido, Rex
+printAnimalNames(dogs)
+```
+
+Funkcja `printAnimalNames` przyjmująca argument typu `List[Animal]` może przyjąć na wejście `List[Cat]` jak i `List[Dog]`, ponieważ są one podtypami `List[Animal]`. `List` jest w tym momencie typem, który produkuje obiekty (producerem).
+
+## Contravariance
+
+Dla klasy `Printer[-A]`, uczynienie A kontrawariantnym oznacza, że dla dwóch typów `A` i `B`, gdzie `B` jest podtypem `A`, `Printer[B]` jest podtypem `Printer[A]`.
+
+### Przykład
+
+```scala
+trait Printer[-A] {
+  def print(value: A): Unit
+}
+object AnimalPrinter extends Printer[Animal] {
+  def print(animal: Animal): Unit =
+    println("The animal's name is: " + animal.name)
+}
+object CatPrinter extends Printer[Cat] {
+  def print(cat: Cat): Unit =
+    println("The cat's name is: " + cat.name)
+}
+```
+
+```scala
+def printMyCat(printer: Printer[Cat], cat: Cat): Unit =
+  printer.print(cat)
+
+// prints: The cat's name is: Boots
+printMyCat(CatPrinter, Cat("Boots"))
+
+// prints: The animal's name is: Boots
+printMyCat(AnimalPrinter, Cat("Boots"))
+```
+
+Skoro `Printer[Animal]` wie jak wypisać dowolny `Animal`, na pewno wie też jak wypisać `Cat`. Printer jest w tym momencie typem, który konsumuje obiekty (consumer).
+
+## Invariance
+
+Dla klasy `Container[A]`, uczynienie A inwariantnym oznacza, że `Container[A]` nigdy nie jest nadtypem ani podtypem `Container[B]`, niezależnie od relacji między `A` i `B`.
