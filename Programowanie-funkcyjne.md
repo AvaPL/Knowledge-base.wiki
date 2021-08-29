@@ -258,7 +258,7 @@ case class PrintLine(msg: String) extends IO[Unit] {
 
 W powyższym przykładzie `IO` to effect. `run` to _interpreter_, który wywołuje side effect, w tym przypadku odczyt/zapis do konsoli. Bez wywołania `run` kod z użyciem IO jest w pełni pure.
 
-Zawsze jest możliwe, aby z funkcji impure wydzielić "rdzeń", który jest pure oraz dwie funkcje impure - jedną dostarczającą wejście rdzenia i drugą, która robi coś z wyjściem rdzenia.
+Zawsze jest możliwe, aby z funkcji impure wydzielić "rdzeń", który jest pure oraz dwie funkcje impure - jedną dostarczającą wejście i drugą, która robi coś z wyjściem.
 
 # Variance
 
