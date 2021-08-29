@@ -233,6 +233,16 @@ flatMap(x)(pure) = x
 flatMap(pure(y))(f) = f(y)
 ```
 
+### Przykład 
+
+```scala
+val optionMonad = new Monad[Option] {
+    def flatMap[A, B](fa: Option[A])(f: A => Option[B]): Option[B] = fa.flatMap(f)
+
+    def pure[A](a: A): Option[A] = Some(a)
+}
+```
+
 # I/O effects
 
 I/O w programowaniu funkcyjnym realizuje się za pomocą _effects_. Effect to kod, który nie ma side effects, ale opisuje jak taki side effect wykonać.
