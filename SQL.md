@@ -30,6 +30,7 @@ Functional dependency występuje, gdy kolumny są od siebie zależne. Rodzaje:
 - _transitive_ - zależność kolumn non-key między sobą
 
 Transitive functional dependency:
+
 ![](https://cdn.guru99.com/images/transitive_functional_dependencies.png)
 
 ## 3NF
