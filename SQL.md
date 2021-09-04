@@ -3,14 +3,14 @@
 - każda komórka zawiera pojedynczą wartość
 - każdy wiersz jest unikalny
 
-[](https://cdn.guru99.com/images/1NF.png)
+![](https://cdn.guru99.com/images/1NF.png)
 
 ## 2NF
 - spełnia warunki 1NF
 - żadna kolumna non-key nie ma partial functional dependencies od jakiegokolwiek candidate key
 
-[](https://cdn.guru99.com/images/Table2.png)
-[](https://cdn.guru99.com/images/Table1.png)
+![](https://cdn.guru99.com/images/Table2.png)
+![](https://cdn.guru99.com/images/Table1.png)
 
 ### Primary key
 Primary key to wartość z pojedynczej kolumny identyfikująca unikalny rekord.
@@ -18,7 +18,7 @@ Primary key to wartość z pojedynczej kolumny identyfikująca unikalny rekord.
 ### Composite key
 _Composite key_ to primary key skomponowany z wielu kolumn.
 
-[](https://cdn.guru99.com/images/CompositeKey.png)
+![](https://cdn.guru99.com/images/CompositeKey.png)
 
 ### Candidate key
 Candidate key to minimalny zestaw kolumn jednoznacznie identyfikujący każdy rekord danej tabeli.
@@ -30,15 +30,15 @@ Functional dependency występuje, gdy kolumny są od siebie zależne. Rodzaje:
 - _transitive_ - zależność kolumn non-key między sobą
 
 Transitive functional dependency:
-[](https://cdn.guru99.com/images/transitive_functional_dependencies.png)
+![](https://cdn.guru99.com/images/transitive_functional_dependencies.png)
 
 ## 3NF
 - spełnia warunki 2NF
 - nie ma transitive functional dependencies
 
-[](https://cdn.guru99.com/images/2NFTable1.png)
-[](https://cdn.guru99.com/images/2NFTable2.png)
-[](https://cdn.guru99.com/images/2NFTable3.png)
+![](https://cdn.guru99.com/images/2NFTable1.png)
+![](https://cdn.guru99.com/images/2NFTable2.png)
+![](https://cdn.guru99.com/images/2NFTable3.png)
 
 # ACID
 **A**tomicity - każda transakcja albo zostanie wykonana w całości, albo w ogóle.
