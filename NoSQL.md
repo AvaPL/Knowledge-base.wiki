@@ -74,8 +74,28 @@ Głównym celem baz NoSQL jest uruchamianie na klastrach. Klastry mogą zapewni�
 
 ## Sharding
 
-TODO
+_Sharding_ polega na rozłożeniu danych na części i umieszczanie ich na różnych serwerach. Każdy z serwerów osobno obsługuje odczyty i zapisy, optymalną sytuacją jest gdy zapytania do serwerów rozkładają się po równo. Zastosowanie samego shardingu nie poprawia odporności na awarie w znacznym stopniu, w przypadku błędu część danych staje się niedostępna.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_sharding.jpg)
 
 ## Replikacja
 
-TODO
+_Replikacja_ polega na kopiowaniu danych pomiędzy serwerami. Główną zaletą jest zapewnienie większej dostępności i odporności na awarie, a główną wadą możliwość niespójności danych pomiędzy serwerami.
+
+### Master-slave
+
+Replikacja _master-slave_ zakłada istnienie serwera master, z którego serwery slave kopiują dane. Wszystkie aktualizacje danych są obsługiwane przez mastera, natomiast odczyty mogą być dokonywane z dowolnego serwera. Może się przydać w systemach, gdzie zapotrzebowanie na odczyt znacznie przewyższa zapotrzebowanie na zapis. Awaria mastera nie wpływa na odczyt, a zapis jest uniemożliwiony jedynie do momentu wyboru nowego mastera przez klaster.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_replikacja_master_slave.jpg)
+
+### Peer-to-peer
+
+Model _peer-to-peer_ odpowiada na problem z zapisami realizowanymi tylko przez jeden serwer. Traktuje on każdy serwer w klastrze jednakowo, każdy obsługuje jednocześnie zapisy i odczyty. Wadą podejścia jest znów możliwość niespójności, w szczególności gdy równolegle na dwóch serwerach nastąpi zapis danych.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_replikacja_peer_to_peer.jpg)
+
+## Połączenie shardingu i replikacji
+
+Użycie shardingu i replikacji w połączeniu ze sobą daje najlepsze rezultaty jeśli chodzi o odporność na awarie. W tym podejściu jeden serwer zawiera jedynie część shardów, gdzie każdy z nich może być oryginałem bądź repliką. Replikacja może działać na zasadzie master-slave jak i peer-to-peer. **Zazwyczaj replikację stosuje się w taki sposób, aby ilość shardów była nieparzysta.** Daje to później możliwość rozwiązywania niespójności na zasadzie "głosowania" pomiędzy serwerami.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_replikacja_i_sharding_master_slave.jpg)
