@@ -262,7 +262,7 @@ Zawsze jest możliwe, aby z funkcji impure wydzielić "rdzeń", który jest pure
 
 # Variance
 
-![](https://i.stack.imgur.com/W879X.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/programowanie_funkcyjne_variance.png)
 
 ## Covariance
 
