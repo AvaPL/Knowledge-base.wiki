@@ -66,4 +66,16 @@ Order:
 
 ## Materialized views
 
-_Materialized views_ są analogią do widoków z baz SQL. Często potrzeba mieć taką postać danych, która nie współgra dobrze z przyjętym modelem agregatów. Materialized views to cache odpowiednio przekształconych agregatów połączonych relacjami, w ogólności powinny one służyć tylko do odczytu i z założenia mogą być do pewnego stopnia nieaktualne. W NoSQL do ich tworzenia zazwyczaj wykorzystuje się podejście map-reduce.
+_Materialized views_ są analogią do widoków z baz SQL. Często potrzeba mieć taką postać danych, która nie współgra dobrze z przyjętym modelem agregatów. Materialized views to cache odpowiednio przekształconych agregatów połączonych relacjami. W ogólności powinny one służyć tylko do odczytu i z założenia mogą być do pewnego stopnia nieaktualne. W NoSQL do ich tworzenia zazwyczaj wykorzystuje się podejście map-reduce.
+
+# Sharding i replikacja
+
+Głównym celem baz NoSQL jest uruchamianie na klastrach. Klastry mogą zapewnić możliwość operacji na większej ilości danych czy lepszą ich dostępność. Sharding i replikacja są mechanizmami, które ułatwiają dystrybucję danych pomiędzy wieloma maszynami.
+
+## Sharding
+
+TODO
+
+## Replikacja
+
+TODO
