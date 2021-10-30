@@ -10,7 +10,7 @@ NoSQL jest zbiorczym terminem dla baz danych wykraczających poza standardowy mo
 
 ## Agregaty
 
-_Agregat_ jest kolekcją powiązanych obiektów, które chcemy traktować jako jedność. Jest to jednostka, którą posługujemy się podczas manipulowania danymi i w celu zachowania spójności danych. Zazwyczaj chcemy żeby operacje aktualizacji agregatów były atomic.
+_Agregat_ jest kolekcją powiązanych obiektów, które chcemy traktować jako jedność. Jest to jednostka, którą posługujemy się podczas manipulowania danymi i w celu zachowania spójności danych. Zazwyczaj chcemy żeby operacje aktualizacji agregatów były atomic, wyznaczają one zatem granice transakcyjości.
 
 ### Modelowanie relacyjne vs agregaty
 
