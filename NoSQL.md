@@ -17,9 +17,11 @@ _Agregat_ jest kolekcją powiązanych obiektów, które chcemy traktować jako j
 Przykład pokazuje model Customer i Order w modelu relacyjnym (w postaci tabel SQL) i w modelu nierelacyjnym (w postaci agregatu JSON).
 
 **SQL**
+
 ![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_agregaty_model_sql.jpg)
 
 **NoSQL**
+
 Customer:
 ```json
 {
