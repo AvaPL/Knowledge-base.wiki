@@ -9,8 +9,8 @@
 - spełnia warunki 1NF
 - żadna kolumna non-key nie ma partial functional dependencies od jakiegokolwiek candidate key
 
-![](https://cdn.guru99.com/images/Table2.png)
-![](https://cdn.guru99.com/images/Table1.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_2nf_01.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_2nf_02.png)
 
 ### Primary key
 Primary key to wartość z pojedynczej kolumny identyfikująca unikalny rekord.
