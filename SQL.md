@@ -3,7 +3,7 @@
 - każda komórka zawiera pojedynczą wartość
 - każdy wiersz jest unikalny
 
-![](https://cdn.guru99.com/images/1NF.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_1nf.png)
 
 ## 2NF
 - spełnia warunki 1NF
