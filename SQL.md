@@ -18,7 +18,7 @@ Primary key to wartość z pojedynczej kolumny identyfikująca unikalny rekord.
 ### Composite key
 _Composite key_ to primary key skomponowany z wielu kolumn.
 
-![](https://cdn.guru99.com/images/CompositeKey.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_2nf_composite_key.png)
 
 ### Candidate key
 Candidate key to minimalny zestaw kolumn jednoznacznie identyfikujący każdy rekord danej tabeli.
@@ -31,15 +31,15 @@ Functional dependency występuje, gdy kolumny są od siebie zależne. Rodzaje:
 
 Transitive functional dependency:
 
-![](https://cdn.guru99.com/images/transitive_functional_dependencies.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_2nf_functional_dependency.png)
 
 ## 3NF
 - spełnia warunki 2NF
 - nie ma transitive functional dependencies
 
-![](https://cdn.guru99.com/images/2NFTable1.png)
-![](https://cdn.guru99.com/images/2NFTable2.png)
-![](https://cdn.guru99.com/images/2NFTable3.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_3nf_01.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_3nf_02.png)
+![](https://github.com/AvaPL/Knowledge-base/blob/main/sql_3nf_03.png)
 
 # ACID
 **A**tomicity - każda transakcja albo zostanie wykonana w całości, albo w ogóle.
