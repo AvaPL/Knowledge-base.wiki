@@ -202,4 +202,6 @@ Migracje w bazach NoSQL mają większą elastyczność ze względu na brak schem
 
 # Polyglot persistence
 
-TODO
+Ideą _polyglot persistence_ jest użycie właściwej bazy do właściwego fragmentu logiki aplikacji. Zależnie od potrzeb w danym module należy użyć bazy, której model danych najlepiej będzie odpowiadał rozwiązywanemu problemowi. Przykładowo do relacji między użytkownikami odpowiednia jest baza grafowa, a do danych koszyka w sklepie internetowym key-value store. Encje w systemie mają też różne wymagania, na przykład dane użytkowników mają większe zapotrzebowanie na dostępność niż dane analityczne czy logi. Jedna aplikacja może mieć wiele baz, które często są wrappowane w serwisy HTTP, zastępując bezpośrednią interakcję z poziomu kodu. Dodatkowo do polyglot persistence można dołączyć event store'y takie jak Kafka. Mimo zwiększenia złożoności całego systemu, końcowo wykorzystanie właściwych narzędzi w każdym z modułów prowadzi do większej responsywności i mniejszych kosztów utrzymania.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_polyglot_persistence.jpg)
