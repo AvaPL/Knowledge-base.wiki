@@ -140,3 +140,27 @@ W - serwery uczestniczące w zapisie
 R - serwery uczestniczące w odczycie
 
 N - stopień replikacji
+
+## Optimistic locking i version stamps
+
+_Optimistic locking_ jest założeniem, że w większości przypadków konflikty write-write nie występują, dlatego nie zakłada się blokad. Dodatkowo niektóre systemy wspierają _version stamps_, które przechowują informację o wersji danej encji w postaci np. countera. Jest to szczególnie istotne w przypadku klastrów, gdzie przechowywany jest wektor version stampów, który pozwala na łatwiejsze wykrywanie konfliktów write-write pomiędzy serwerami zapisującymi dane niezależnie.
+
+# Map-reduce
+
+_Map-reduce_ jest wzorcem, który pozwala na zrównoleglenie obliczeń na klastrze. Jest w szczególności przydatny, gdy klaster wykorzystuje sharding. Map-reduce jest częstym przypadkiem, którego wynik warto cache'ować jeśli jest często wykorzystywany, bądź zapisywać jako materialized view. Takie view może być następnie aktualizowane w sposób inkrementalny.
+
+## Map
+
+_Map_ zmienia agregat na potrzebny zbiór key-value. Agregaty są zamieniane niezależnie, co za tym idzie operację można zrównoleglić.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_map.jpg)
+
+## Reduce
+
+_Reduce_ bierze jako wejście wiele wartości dla pojedynczego klucza i zamienia je na pojedyncze wyjście. Każdy reducer operuje na pojedynczym kluczu, można więc operacje zrównoleglać według klucza. 
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_reduce.jpg)
+
+Klucz często determinuje dodatkowe partycjonowanie, aby zoptymalizować obliczenia.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_partycjonowanie_reduce.jpg)
