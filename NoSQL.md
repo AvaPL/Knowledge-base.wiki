@@ -99,3 +99,44 @@ Model _peer-to-peer_ odpowiada na problem z zapisami realizowanymi tylko przez j
 Użycie shardingu i replikacji w połączeniu ze sobą daje najlepsze rezultaty jeśli chodzi o odporność na awarie. W tym podejściu jeden serwer zawiera jedynie część shardów, gdzie każdy z nich może być oryginałem bądź repliką. Replikacja może działać na zasadzie master-slave jak i peer-to-peer. **Zazwyczaj replikację stosuje się w taki sposób, aby ilość shardów była nieparzysta.** Daje to później możliwość rozwiązywania niespójności na zasadzie "głosowania" pomiędzy serwerami.
 
 ![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_replikacja_i_sharding_master_slave.jpg)
+
+# Spójność
+
+Niespójność danych może wystąpić pomiędzy:
+- dwoma zapisami (write-write conflict) - może pojawić się zawsze i być obsłużona pesymistycznie (założenie blokady) bądź optymistycznie (zapisanie obu zmian i oznaczenie konfliktu)
+- odczytem i zapisem (read-write conflict) - pojawia się, gdy baza nie obsługuje transakcji
+- dwoma odczytami (read-read inconsistency) - pojawia się szczególnie przy replikacji
+
+W bazach NoSQL, szczególnie opartych o agregaty, może pojawić się każda z tych niespójności.
+
+## Eventual consistency
+_Eventual consistency_ - odnosi się do spójności pomiędzy replikami. Jeśli dane są niespójne, to po pewnym czasie zmiana zostanie rozpropagowana na wszystkie serwery, a co za tym idzie osiągnięta zostanie spójność.
+
+## Read-your-writes consistency
+_Read-your-writes consistency_ - odnosi się do sytuacji, w której zmiana nie musi być propagowana od razu (np. komentarz na portalu), ale użytkownik dokonujący zmiany powinien ją widzieć od razu. Może być to obsłużone przez sesję (_session consistency_) czy version stampy.
+
+## CAP theorem
+
+_CAP theorem_ mówi, że z trzech własności baz danych: **C**onsistency, **A**vailability i **P**artition tolerance, możemy mieć tylko dwie. Przykładem jest pojedynczy serwer, który ma własności CA - zapewnia spójność, odpowiada na requesty, ale nie da się go spartycjonować. W rzeczywistości zazwyczaj CAP jest kompromisem i żadna z własności nie jest w pełni zapewniona.
+
+_Consistency_ - każdy odczyt zwraca aktualne dane
+
+_Availability_ - każdy request do działającego serwera (odczyt/zapis) zwraca odpowiedź bez błędu
+
+_Partition tolerance_ - klaster może działać pomimo rozdziału na dwie niemogące się ze sobą skomunikować części
+
+## Kworum
+
+Aby zapewnić silną spójność zapisu/odczytu nie trzeba komunikować się ze wszystkimi serwerami. Wystarczy odpowiednio:
+
+Dla zapisu: W > N/2
+
+Dla odczytu: R + W > N
+
+Gdzie:
+
+W - serwery uczestniczące w zapisie
+
+R - serwery uczestniczące w odczycie
+
+N - stopień replikacji
