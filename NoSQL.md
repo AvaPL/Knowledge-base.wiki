@@ -164,3 +164,24 @@ _Reduce_ bierze jako wejście wiele wartości dla pojedynczego klucza i zamienia
 Klucz często determinuje dodatkowe partycjonowanie, aby zoptymalizować obliczenia.
 
 ![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_partycjonowanie_reduce.jpg)
+
+# Typy baz NoSQL
+
+## Key-value store
+
+## Document store
+
+## Column-family store
+
+## Graph database
+
+# Migracje
+
+Migracje w bazach NoSQL mają większą elastyczność ze względu na brak schemy. Najpopularniejszymi technikami migracji są:
+* obsługa wielu wersji - kod aplikacji potrafi obsługiwać stare i nowe wersje encji
+* migracja inkrementalna - kod aplikacji potrafi obsługiwać stare i nowe wersje encji, ale przy każdym odwołaniu do starej wersji konwertuje ją na nową
+* migracja standardowa - konwersja każdej encji do nowej postaci, analogiczna do baz SQL - zazwyczaj niestosowana, ponieważ jest kosztowna i czasochłonna
+
+# Polyglot persistence
+
+TODO
