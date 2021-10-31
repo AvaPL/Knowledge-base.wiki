@@ -169,11 +169,29 @@ Klucz często determinuje dodatkowe partycjonowanie, aby zoptymalizować oblicze
 
 ## Key-value store
 
+_Key-value store_ to prosty hashtable. Każdy obiekt ma postać pary ID i tablicy bajtów. Interpretacja wartości zależy od aplikacji, bazy key-value zazwyczaj nie udostępniają języka do query'owania danych po czymś innym niż ID. Przykładem key-value store jest Redis.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_key_value_vs_sql.jpg)
+
 ## Document store
+
+_Document store_ zawiera obiekty w postaci XML, JSON lub innych struktur w postaci hierarchii/drzewa. Dokumenty nie muszą mieć tych samych pól, mogą być diametralnie różne. Bazy posiadają wiele operacji opartych o pola jak query'owanie czy indeksowanie. Przykładem document store jest MongoDB.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_document_vs_sql.jpg)
 
 ## Column-family store
 
-## Graph database
+_Column-family store_ można traktować jako dwupoziomową mapę. Pierwszym poziomem są klucze z przypisanymi agregatami. Agregat ma natomiast postać kolejnej mapy, której kluczami są nazwy kolumn. Tym sposobem dane, nawet powiązane, mogą mieć różne kolumny. Kolumny są grupowane w families, które są zazwyczaj pobierane razem. Przykładem column-family store jest Cassandra.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_column_family.jpg)
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_column_vs_sql.jpg)
+
+## Bazy grafowe
+
+Bazy grafowe są odmienne w stosunku do reszty baz NoSQL. Koncentrują się na relacjach pomiędzy obiektami, które są zazwyczaj niewielkie. Dane są reprezentowane jako graf skierowany (nodes & edges). Poruszanie się po relacjach i zapytania je uwzględniające są bardzo tanie obliczeniowo. Bazy grafowe nie są zorientowane na uruchamianie ich na klastrach, często też implementują transakcyjność i własności ACID. Przykładem bazy grafowej jest Neo4J.
+
+![](https://github.com/AvaPL/Knowledge-base/blob/main/nosql_graph.jpg)
 
 # Migracje
 
