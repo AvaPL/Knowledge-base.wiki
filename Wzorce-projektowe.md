@@ -70,6 +70,13 @@ class ItalianChef extends Chef {
 
 ## Lazy initialization
 
+Lazy initialization polega na odroczeniu tworzenia obiektu do momentu wykorzystania. Jest to przydatne, gdy koszt stworzenia obiektu jest duży, a istnieje możliwość, że nie będzie potrzebny. Najprostszym przykładem może być operator `&&` - w wyrażeniu `a && b` b zostanie wywołane tylko wtedy, gdy `a` będzie mieć wartość `true`.
+
+Lazy initialization jest mechanizmem wbudowanym w Scalę, można go spotkać w:
+* zmiennych `lazy`
+* argumentach by-name np. `def foo(bar: => Int)`
+* companion objectach - są one inicjalizowane dopiero po pierwszym odwołaniu
+
 ## Singleton
 
 ## Object pool
