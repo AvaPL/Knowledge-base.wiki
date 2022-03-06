@@ -6,15 +6,9 @@ Wzorce kreacyjne dotyczą mechanizmów tworzenia obiektów. Ich ideą jest ukryc
 
 Abstract factory pozwala na tworzenie fabryk powiązanych obiektów **przez dziedziczenie**.
 
-### Do czego jest przydatny?
-
-Wzorzec ten jest przydatny, gdy chcemy wyeksponować obiekt pozwalający na tworzenie rodziny powiązanych obiektów. 
-
-### Alternatywy w Scali
-
-Zamiast wykorzystania hierarchii fabryk można wykorzystać funkcje tworzące dane obiekty.
-
 ### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/creational/abstract-factory
 
 ```scala
 trait CarFactory {
@@ -36,9 +30,43 @@ object BMWCarFactory extends CarFactory {
 }
 ```
 
-https://github.com/josephguan/scala-design-patterns/tree/master/creational/abstract-factory
+### Alternatywy w Scali
+
+Zamiast wykorzystania hierarchii fabryk można wykorzystać funkcje tworzące dane obiekty.
 
 ## Factory method
+
+Factory method to wzorzec, w którym definiowana jest metoda tworząca obiekt. Dopiero klasy dziedziczące są odpowiedzialne za utworzenie obiektu zgodnie z interfejsem.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/creational/factory-method
+
+```scala
+trait Chef {
+  def makeNoodle(): Noodle
+
+  def cook(): Unit = {
+    val noodle = makeNoodle()
+    println(s"The noodle is ${noodle.flavor()}. Yummy!")
+  }
+}
+
+class ThaiChef extends Chef {
+  override def makeNoodle(): Noodle = new PadThai()
+}
+
+class ItalianChef extends Chef {
+  override def makeNoodle(): Noodle = new Spaghetti()
+}
+```
+
+`Chef#makeNoodle` to factory method, klasy dziedziczące decydują o tym jaki obiekt jest tworzony.
+
+### Alternatywy w Scali
+
+* Przekazywanie funkcji jako argumentu metody zamiast definiowania metody.
+* Przekazywanie obiektu jako argumentu konstruktora.
 
 ## Lazy initialization
 
