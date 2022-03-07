@@ -79,7 +79,20 @@ Lazy initialization jest mechanizmem wbudowanym w Scalę, można go spotkać w:
 
 ## Singleton
 
+Singleton jest globalnym stanem, który jest dostępny z każdego miejsca. Istnieje tylko jedna instancja danej klasy. W Scali realizowany jest za pomocą companion objectu i wykorzystuje lazy initialization.
+
 ## Object pool
+
+Pooling jest wzrocem, który zakłada stworzenie puli obiektów, które są reużywane przez czas życia aplikacji. Zazwyczaj obiekty w puli są kosztowne do stworzenia, przykładem mogą być połączenia do bazy danych.
+
+### Przykład
+
+```scala
+var ready: List[RedisClientPoolWorker] = Nil
+var active: List[RedisClientPoolWorker] = Nil
+```
+
+Najprostszym przykładem puli obiektów może być utrzymywanie list gotowych do wykorzystania obiektów i tych już wykorzystywanych. Przykład ten można rozwinąć przez np. wykorzystanie aktorów z Akka, czyniąc go równocześnie bezpiecznym dla multithreadingu.
 
 ## Builder
 
