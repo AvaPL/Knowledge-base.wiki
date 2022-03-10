@@ -12,15 +12,15 @@ https://github.com/josephguan/scala-design-patterns/tree/master/creational/abstr
 
 ```scala
 trait CarFactory {
-  def createEngine(): Engine
-  def createWheel(): Wheel
-  def createBrand(): Brand
+  def createEngine: Engine
+  def createWheel: Wheel
+  def createBrand: Brand
 }
 
 object AudiCarFactory extends CarFactory {
-  override def createEngine(): Engine = new V6Engine()
-  override def createWheel(): Wheel = new DunlopWheel()
-  override def createBrand(): Brand = new AudiBrand
+  override def createEngine: Engine = new V6Engine()
+  override def createWheel: Wheel = new DunlopWheel()
+  override def createBrand: Brand = new AudiBrand
 }
 
 object BMWCarFactory extends CarFactory {
@@ -44,20 +44,20 @@ https://github.com/josephguan/scala-design-patterns/tree/master/creational/facto
 
 ```scala
 trait Chef {
-  def makeNoodle(): Noodle
+  def makeNoodle: Noodle // Factory method
 
-  def cook(): Unit = {
-    val noodle = makeNoodle()
-    println(s"The noodle is ${noodle.flavor()}. Yummy!")
+  def cook: Unit = {
+    val noodle = makeNoodle
+    println(s"The noodle is ${noodle.flavor}. Yummy!")
   }
 }
 
 class ThaiChef extends Chef {
-  override def makeNoodle(): Noodle = new PadThai()
+  override def makeNoodle: Noodle = new PadThai()
 }
 
 class ItalianChef extends Chef {
-  override def makeNoodle(): Noodle = new Spaghetti()
+  override def makeNoodle: Noodle = new Spaghetti()
 }
 ```
 
@@ -126,22 +126,22 @@ https://github.com/josephguan/scala-design-patterns/tree/master/structural/adapt
 
 ```scala
 trait Weapon {
-  def fire(): String
+  def fire: String
 }
 
 class AK47 extends Weapon {
-  override def fire(): String = 
+  override def fire: String = 
     "fire with AK47"
 }
 
 class Knife {
-  def stab(): String = 
+  def stab: String = 
     "stab with knife"
 }
 
 // Adapter
 implicit class Knife2WeaponAdapter(knife: Knife) extends Weapon {
-  override def fire(): String = knife.stab()
+  override def fire: String = knife.stab
 }
 ```
 
