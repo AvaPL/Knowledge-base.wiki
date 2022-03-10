@@ -96,7 +96,23 @@ Najprostszym przykładem puli obiektów może być utrzymywanie list gotowych do
 
 ## Builder
 
+Ideą wzorca jest budowanie obiektu za pomocą kolejnych wywołań metod na builderze zamiast używania konstruktora. Ze względu na możliwość zdefiniowania parametrów domyślnych w Scali wzorzec ten nie ma zastosowania.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/creational/builder
+
+Przykład zawiera typowo "javową" implementację wzorca.
+
 ## Prototype
+
+Wzorzec prototype umożliwia klonowanie istniejących instancji z nieznacznie zmienionymi parametrami. W Scali nie ma większego zastosowania ze względu na automatycznie tworzoną metodę `copy` w przypadku definicji case classy.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/creational/prototype
+
+Przykład zawiera typowo "javową" implementację wzorca.
 
 # Structural (strukturalne)
 
