@@ -145,6 +145,8 @@ implicit class Knife2WeaponAdapter(knife: Knife) extends Weapon {
 }
 ```
 
+Adapter `Knife2WeaponAdapter` sam rozszerza `Weapon` wykorzystując do implementacji interfejsu obiekt `Knife`, który nie jest kompatybilny z interfejsem `Weapon`.
+
 ## Decorator
 
 Decorator służy do dodawania dodatkowych funkcjonalności do już istniejących klas bez wykorzystania dziedziczenia. Decoratory można stackować, nakładając efektywnie wiele dodatkowych funkcjonalności do jednej klasy. W Scali może być zrealizowany poprzez stackable traits.
