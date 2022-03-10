@@ -116,6 +116,83 @@ Przykład zawiera typowo "javową" implementację wzorca.
 
 # Structural (strukturalne)
 
+## Adapter
+
+Adapter jest wrapperem klasy bądź kilku klas. Pozwala na przekształcenie niekompatybilnego interfejsu, na przykład importowanego z zewnętrznej biblioteki, na zdefiniowany przez developera. W Scali może być zrealizowany poprzez niejawną konwersję za pomocą implicitów.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/structural/adapter
+
+```scala
+trait Weapon {
+  def fire(): String
+}
+
+class AK47 extends Weapon {
+  override def fire(): String = 
+    "fire with AK47"
+}
+
+class Knife {
+  def stab(): String = 
+    "stab with knife"
+}
+
+// Adapter
+implicit class Knife2WeaponAdapter(knife: Knife) extends Weapon {
+  override def fire(): String = knife.stab()
+}
+```
+
+## Decorator
+
+Decorator służy do dodawania dodatkowych funkcjonalności do już istniejących klas bez wykorzystania dziedziczenia. Decoratory można stackować, nakładając efektywnie wiele dodatkowych funkcjonalności do jednej klasy. W Scali może być zrealizowany poprzez stackable traits.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/structural/decorator
+
+```scala
+trait Coffee {
+  def getCost: Int
+  def getDescription: String
+}
+
+class SimpleCoffee extends Coffee {
+  override def getCost: Int = 10
+  override def getDescription: String = "Simple coffee "
+}
+
+// Decorator
+trait MilkAdded {
+  this: Coffee =>
+
+  abstract override def getCost: Int = super.getCost + 5
+  abstract override def getDescription: String = super.getDescription + "with milk "
+}
+
+// Decorator
+trait SugarAdded {
+  this: Coffee =>
+
+  abstract override def getCost: Int = super.getCost + 3
+  abstract override def getDescription: String = super.getDescription + "with sugar "
+}
+
+// Usage
+val coffee = new SimpleCoffee with MilkAdded with SugarAdded
+```
+
+## Bridge
+
+## Composite
+
+## Facade
+
+## Flyweight
+
+## Proxy
 
 # Behavioral (behawioralne)
 
