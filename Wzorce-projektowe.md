@@ -251,9 +251,47 @@ DataReader ukrywa złożoną implementację obejmującą pobranie, zdekodowanie 
 
 ## Flyweight
 
+Założeniem flyweight jest współdzielenie obiektów, które są identyczne, aby nie zajmowały dużej ilości pamięci. Ideą przypomina string pooling w JVM.
 
+### Przykład
+
+```scala
+object Circle {
+  val cache = Map.empty[Color, Circle]
+
+  def apply(color: Color): Circle = cache.getOrElseUpdate(color, new Circle(color))
+
+  def circlesCreated: Int = cache.size
+}
+```
 
 ## Proxy
+
+Proxy ma za zadanie ograniczyć bądź zapewnić bezpieczeństwo użycia danej klasy. Jest wrapperem w pewnym sensie analogicznym do facade.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/structural/proxy
+
+```scala
+trait Computer {
+  def run(command: String): String
+}
+
+// Real
+class LinuxComputer extends Computer {
+  override def run(command: String): String = s"running '$command' in linux"
+}
+
+// Proxy
+class SecurityShell(realComputer: Computer) extends Computer {
+  override def run(command: String): String =
+    if (command == "shutdown") 
+      "shutdown is prohibited"
+    else
+      realComputer.run(command)
+}
+```
 
 # Behavioral (behawioralne)
 
