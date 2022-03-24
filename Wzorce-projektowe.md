@@ -188,6 +188,25 @@ val coffee = new SimpleCoffee with MilkAdded with SugarAdded
 
 ## Bridge
 
+Bridge jest analogią do adaptera. Różnicą jest to, że bridge jest elementem designu aplikacji, a adapter formą przystosowania kodu legacy bądź z zewnętrznej biblioteki. Pozwala on na niezależny rozwój abstrakcji i jej implementacji. W Scali może być również realizowany przez self-type bądź implicity.
+
+### Przykład
+
+```scala 
+// Bridge
+abstract class PasswordConverter(hasher: Hasher) {
+  def convert(password: String): String
+}
+
+class SimplePasswordConverter(hasher: Hasher) extends PasswordConverter(hasher) {
+  override def convert(password: String): String = hasher.hash(password)
+}
+
+class SaltedPasswordConverter(salt: String, hasher: Hasher) extends PasswordConverter(hasher) {
+  override def convert(password: String): String = hasher.hash(s"${salt}:${password}")
+}
+```
+
 ## Composite
 
 ## Facade
