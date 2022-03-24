@@ -209,9 +209,49 @@ class SaltedPasswordConverter(salt: String, hasher: Hasher) extends PasswordConv
 
 ## Composite
 
+Composite oznacza klasę, która składa się z wielu klas tego samego typu. Przykładem są foldery i pliki, które są węzłami systemu plików. Folder może zawierać inne foldery i pliki, czyli jest compositem.
+
+### Przykład
+
+```scala
+trait Turn {
+  def turn: Unit
+}
+
+class TurnRight extends Turn {
+  override def turn: Unit = println("turn right")
+}
+
+class TurnLeft extends Turn {
+  override def turn: Unit = println("turn left")
+}
+
+class CompositeTurn(turns: Turn*) extends Turn {
+  override def turn: Unit = turns.foreach(_.turn)
+}
+```
+
 ## Facade
 
+Facade ma za zadanie uprościć interfejs skomplikowanego systemu, aby użytkownik nie musiał przejmować się jego złożonością.
+
+### Przykład
+
+```scala
+class DataReader extends DataDownloader with DataDecoder with DataDeserializer {
+  def readPerson(url: String): Person = {
+    val data = download(url)
+    val json = decode(data)
+    parse[Person](json)
+  }
+}
+```
+
+DataReader ukrywa złożoną implementację obejmującą pobranie, zdekodowanie i sparsowanie danych. Pozwala pobrać obiekt klasy wprost z podanego URL.
+
 ## Flyweight
+
+
 
 ## Proxy
 
