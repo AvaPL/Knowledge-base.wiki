@@ -374,6 +374,53 @@ val history = ListBuffer[() => Unit]()
 
 ## Chain of responsibility
 
+Ideą chain of responsibility jest oddelegowanie konkretnych funkcji przekształcania danych do dedykowanych obiektów i spięcie ich w łańcuch przetwarzania. Logika może 
+też opierać się o przekazanie odpowiedzialności za przetwarzanie niżej jeśli dany obiekt nie jest w stanie dokonać przekształcenia. W Scali wzorzec ten zamiast dedykowanych obiektów może wykorzystywać partial functions.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/behavioral/chain-of-responsibility
+
+```scala
+abstract class RequestHandler(next: RequestHandler) {
+  def handleRequest(req: Request): Unit = 
+    if (next != null) 
+      next.handleRequest(req)
+    else 
+      println("No one is responsible for this request.")
+}
+
+class Developer(next: RequestHandler) extends RequestHandler(next) {
+  override def handleRequest(req: Request): Unit = 
+    req match {
+      case FixBugRequest(desc) =>
+        println(s"I am a developer. I can fix this bug: $desc")
+        req.markHandled()
+      case _ => super.handleRequest(req)
+    }
+}
+
+class Architect(next: RequestHandler) extends RequestHandler(next) {
+  override def handleRequest(req: Request): Unit = 
+    req match {
+      case FeatureRequest(desc) =>
+        println(s"I am an architect. I can implement this feature: $desc")
+        req.markHandled()
+      case _ => super.handleRequest(req)
+    }
+}
+
+class CTO(next: RequestHandler) extends RequestHandler(next) {
+  override def handleRequest(req: Request): Unit = 
+    req match {
+      case ProductRequest(desc) =>
+        println(s"I am a CTO. I can make this product: $desc")
+        req.markHandled()
+      case _ => super.handleRequest(req)
+    }
+}
+```
+
 ## Interpreter
 
 ## Iterator
