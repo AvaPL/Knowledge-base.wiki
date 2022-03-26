@@ -421,15 +421,142 @@ class CTO(next: RequestHandler) extends RequestHandler(next) {
 }
 ```
 
-## Interpreter
-
 ## Iterator
+
+Iterator pozwala na sekwencyjne przechodzenie po elementach kolekcji bez eksponowania sposobu wewnętrznej reprezentacji danej kolekcji. Składa się zazwyczaj z metod `hasNext()` oraz `next()`.
 
 ## Mediator
 
+Mediator jest wzorcem, który ma za zadanie enkapsulacji interakcji obiektów między sobą i redukcję ich zależności. Definiuje on obiekt mediatora, przez który obiekty mogą się komunikować.
+
+### Przykład
+
+https://www.baeldung.com/java-mediator-pattern
+
+```java
+public class Mediator {
+    private Button button;
+    private Fan fan;
+    private PowerSupplier powerSupplier;
+
+    public void press() {
+        if (fan.isOn()) {
+            fan.turnOff();
+        } else {
+            fan.turnOn();
+        }
+    }
+
+    public void start() {
+        powerSupplier.turnOn();
+    }
+
+    public void stop() {
+        powerSupplier.turnOff();
+    }
+}
+
+public class Button {
+    private Mediator mediator;
+
+    public void press() {
+        mediator.press();
+    }
+}
+
+public class Fan {
+    private Mediator mediator;
+    private boolean isOn = false;
+
+    public void turnOn() {
+        mediator.start();
+        isOn = true;
+    }
+
+    public void turnOff() {
+        isOn = false;
+        mediator.stop();
+    }
+}
+```
+
+W przykładzie Button kontrolujący Fan nie komunikuje się z nim bezpośrednio, a robi to przez obiekt mediatora.
+
 ## Memento
 
+Memento jest wzorcem, który pomaga zachować historię zmian obiektu i wycofywać zmiany. Składa się z elementów nazywanych:
+* Originator - obiekt, którego stan chcemy zachowywać
+* Caretaker - obiekt, który wywołuje zmiany na obiekcie Originator i używa Memento jeśli potrzeba wycofania zmian
+* Memento - obiekt, który zachowuje historię stanów obiektu Originator
+
+### Przykład
+
+```scala
+trait Memento[T] {
+  protected val state: T
+
+  def getState(): T = state
+}
+
+trait Caretaker[T] {
+  val states: mutable.Stack[Memento[T]] = mutable.Stack[Memento[T]]()
+}
+
+trait Originator[T] {
+  def createMemento: Memento[T]
+
+  def restore(memento: Memento[T])
+}
+```
+
+Często Originator ma swoją własną reprezentację Memento, która nie jest wystawiana na zewnątrz, na przykład:
+
+```scala
+class TextEditor extends Originator[String] {
+
+  /* ... */
+
+  private class TextEditorMemento(val state: String) extends Memento[String]
+}
+```
+
 ## Observer
+
+Observer zakłada istnienie obiektu (subject/observable), który może powiadomić inne obiekty (observery) o zmianie swojego stanu. Jest to element MVC, w którym view jest observerem zmian stanu w aplikacji.
+
+### Przykład
+
+```scala
+trait Observer[T] {
+  def handleUpdate(subject: T)
+}
+
+trait Observable[T] {
+  this: T =>
+
+  private val observers = ListBuffer[Observer[T]]()
+
+  def addObserver(observer: Observer[T]): Unit = 
+    observers += observer
+
+  def notifyObservers(): Unit = 
+    observers.foreach(_.handleUpdate(this))
+}
+
+case class User(name: String) extends Observer[Post] {
+  override def handleUpdate(subject: Post): Unit = 
+    System.out.println(s"Hey, I'm ${name}. The post got some new comments: ${subject.comments}")
+}
+
+case class Post(user: User, text: String) extends Observable[Post] {
+  val comments = ListBuffer[Comment]()
+
+  def addComment(comment: Comment): Unit = {
+    comments += comment
+    notifyObservers()
+  }
+}
+```
 
 ## State
 
