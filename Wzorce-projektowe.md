@@ -116,6 +116,8 @@ Przykład zawiera typowo "javową" implementację wzorca.
 
 # Structural (strukturalne)
 
+Wzorce strukturalne skupiają się na kompozycji obiektów i klas. Pozwalają one na dodawanie nowych funkcjonalności i rozszerzenie struktury obiektów. Mogą wykorzystywać zarówno dziedziczenie, jak i kompozycję.
+
 ## Adapter
 
 Adapter jest wrapperem klasy bądź kilku klas. Pozwala na przekształcenie niekompatybilnego interfejsu, na przykład importowanego z zewnętrznej biblioteki, na zdefiniowany przez developera. W Scali może być zrealizowany poprzez niejawną konwersję za pomocą implicitów.
@@ -295,6 +297,37 @@ class SecurityShell(realComputer: Computer) extends Computer {
 
 # Behavioral (behawioralne)
 
+Wzorce behawioralne implementują częste wzorce komunikacji pomiędzy obiektami. Zapewniają łatwość interakcji, zachowując przy tym ich niezależność.
+
+## Value object
+
+Value object to obiekt, którego wartości są niezmienne, a obiekty o takich samych wartościach uznaje się za ten sam obiekt. Scala realizuje ten wzorzec poprzez case class.
+
+## Null object
+
+Wzorzec ten pozwala na reprezentację braku wartości, która wymaga obsługi na poziomie kodu i może być sprawdzana podczas kompilacji. W Scali realizowany jest poprzez Option.
+
+## Strategy
+
+## Command
+
+## Chain of responsibility
+
+## Interpreter
+
+## Iterator
+
+## Mediator
+
+## Memento
+
+## Observer
+
+## State
+
+## Template method
+
+## Visitor
 
 # Functional (funkcyjne)
 
