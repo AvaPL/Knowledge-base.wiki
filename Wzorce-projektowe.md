@@ -309,7 +309,68 @@ Wzorzec ten pozwala na reprezentację braku wartości, która wymaga obsługi na
 
 ## Strategy
 
+Strategy pozwala na zdefiniowanie rodziny algorytmów i wybranie konkretnego podczas runtime'u. W Scali może być zrealizowany poprzez przekazywanie funkcji jako argumentów metody.
+
+### Przykład
+
+```scala
+// Strategy interface
+trait Parser[T] {
+  def parse(file: String): List[T]
+}
+
+// Strategy immplementation
+class CSVParser extends Parser[Person] {
+  override def parse(file: String): List[Person] = ???
+}
+
+// Strategy immplementation
+class JsonParser extends Parser[Person] {
+  override def parse(file: String): List[Person] = ???
+}
+```
+
 ## Command
+
+Command pozwala na zdefiniowanie serii komend do wykonania na danym obiekcie. Komendy mogą być zapisywane w historii bądź nawet cofane/ponawiane. W Scali zamiast dedykowanych obiektów można wykorzystywać funkcje.
+
+### Przykład
+
+```scala
+trait RobotCommand {
+  def execute(): Unit
+}
+
+case class MakeSandwichCommand(robot: Robot) extends RobotCommand {
+  override def execute(): Unit = robot.makeSandwich()
+}
+
+case class PourJuiceCommand(robot: Robot) extends RobotCommand {
+  override def execute(): Unit = robot.pourJuice()
+}
+
+case class CleanUpCommand(robot: Robot) extends RobotCommand {
+  override def execute(): Unit = robot.cleanUp()
+}
+
+class RobotController {
+  val history = ListBuffer[RobotCommand]()
+
+  def issueCommand(command: RobotCommand): Unit = {
+    command +=: history
+    command.execute()
+  }
+
+  def showHistory(): Unit = {
+    history.foreach(println)
+  }
+}
+```
+
+Jeśli używamy zamiast obiektów funkcji, to historia może wtedy mieć postać:
+```scala
+val history = ListBuffer[() => Unit]()
+```
 
 ## Chain of responsibility
 
