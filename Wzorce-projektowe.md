@@ -688,6 +688,27 @@ class HtmlExporterVisitor extends Visitor {
 
 # Functional (funkcyjne)
 
+Opisane w: https://github.com/AvaPL/Knowledge-base/wiki/Programowanie-funkcyjne#wzorce-programowania-funkcyjnego
 
 # Specyficzne dla Scali
+
+## Lens
+
+## Cake
+
+## Pimp my library
+
+## Stackable traits
+
+## Type class
+
+## Lazy evaluation
+
+## Partial functions
+
+## Implicit injection
+
+## Duck typing
+
+## Memoization
 
