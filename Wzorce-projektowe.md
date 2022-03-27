@@ -560,9 +560,105 @@ case class Post(user: User, text: String) extends Observable[Post] {
 
 ## State
 
+State jest w pewnym sensie analogiczny do strategy. Różnicą jest to, że w strategy określamy jakiego algorytmu używamy, a w state jaką akcję wykonujemy, w zależności od stanu obiektu.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/behavioral/state
+
+```scala
+trait KeyboardState {
+  def write(word: String): Unit
+}
+
+class UpperCaseState extends KeyboardState {
+  override def write(word: String): Unit = 
+    println(word.toUpperCase)
+}
+
+class LowerCaseState extends KeyboardState {
+  override def write(word: String): Unit = 
+    println(word.toLowerCase)
+}
+
+class Keyboard {
+  var state: KeyboardState = new LowerCaseState()
+
+  def write(word: String): Unit = 
+    state.write(word)
+
+  def pressCapsLock(): Unit = state match {
+    case lower: LowerCaseState => state = new UpperCaseState
+    case upper: UpperCaseState => state = new LowerCaseState
+  }
+}
+```
+
 ## Template method
 
+Template zakłada zdefiniowanie abstrakcyjnego algorytmu, który opiera się o metody implementowane w klasach pochodnych.
+
+### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/behavioral/template-method
+
+```scala
+abstract class Customer {
+
+  def eat(): Unit = 
+    println(s"I am eating $order.")
+
+  protected def order: String // Template method
+}
+
+class Vegan extends Customer {
+  override protected def order: String = "vegetable"
+}
+
+class MeatLover extends Customer {
+  override protected def order: String = "steak"
+}
+```
+
 ## Visitor
+
+Visitor pozwala na dodanie nowych operacji do istniejącego obiektu. Każdy obiekt, który można "odwiedzić" posiada odpowiednią metodę. W Scali często nie ma on zastosowania, ze względu na to, ponieważ logikę można oprzeć o pattern matching zamiast implementację interfejsu z metodą służącą do "odwiedzania".
+
+### Przykład
+
+```scala
+abstract class Element(val text: String) {
+  def accept(visitor: Visitor)
+}
+
+class Title(text: String) extends Element(text) {
+  override def accept(visitor: Visitor): Unit = 
+    visitor.visit(this)
+}
+
+class Text(text: String) extends Element(text) {
+  override def accept(visitor: Visitor): Unit = 
+    visitor.visit(this)
+}
+
+trait Visitor {
+  def visit(title: Title)
+  def visit(text: Text)
+}
+
+class HtmlExporterVisitor extends Visitor {
+  val lineSeparator= System.getProperty("line.separator")
+  val builder = new StringBuilder
+
+  def getHtml(): String = builder.toString
+
+  override def visit(title: Title): Unit = 
+    builder.append(s"<h1>${title.text}</h1>").append(lineSeparator)
+
+  override def visit(text: Text): Unit = 
+    builder.append(s"<p>${text.text}</p>").append(lineSeparator)
+}
+```
 
 # Functional (funkcyjne)
 
