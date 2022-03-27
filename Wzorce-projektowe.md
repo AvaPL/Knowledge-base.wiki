@@ -622,7 +622,7 @@ class MeatLover extends Customer {
 
 ## Visitor
 
-Visitor pozwala na dodanie nowych operacji do istniejącego obiektu. Każdy obiekt, który można "odwiedzić" posiada odpowiednią metodę. W Scali często nie ma on zastosowania, ze względu na to, ponieważ logikę można oprzeć o pattern matching zamiast implementację interfejsu z metodą służącą do "odwiedzania".
+Visitor pozwala na dodanie nowych operacji do istniejącego obiektu. Każdy obiekt, który można "odwiedzić" posiada odpowiednią metodę. W Scali często nie ma on zastosowania, ponieważ logikę można oprzeć o pattern matching.
 
 ### Przykład
 
@@ -640,7 +640,10 @@ class Text(text: String) extends Element(text) {
   override def accept(visitor: Visitor): Unit = 
     visitor.visit(this)
 }
+```
 
+Klasycznie:
+```scala
 trait Visitor {
   def visit(title: Title)
   def visit(text: Text)
@@ -657,6 +660,29 @@ class HtmlExporterVisitor extends Visitor {
 
   override def visit(text: Text): Unit = 
     builder.append(s"<p>${text.text}</p>").append(lineSeparator)
+}
+```
+
+Z użyciem pattern matchingu:
+```scala
+trait Visitor {
+  def visit(element: Element)
+}
+
+class HtmlExporterVisitor extends Visitor {
+  val line = System.getProperty("line.separator")
+  val builder = new StringBuilder
+
+  def getHtml: String = builder.toString
+
+  override def visit(element: Element): Unit = {
+    element match {
+      case Title(text) =>
+        builder.append(s"<h1>${text}</h1>").append(line)
+      case Text(text) =>
+        builder.append(s"<p>${text}</p>").append(line)
+    }
+  }
 }
 ```
 
