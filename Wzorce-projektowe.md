@@ -650,7 +650,7 @@ class HtmlExporterVisitor extends Visitor {
   val lineSeparator= System.getProperty("line.separator")
   val builder = new StringBuilder
 
-  def getHtml(): String = builder.toString
+  def getHtml: String = builder.toString
 
   override def visit(title: Title): Unit = 
     builder.append(s"<h1>${title.text}</h1>").append(lineSeparator)
