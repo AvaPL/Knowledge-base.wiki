@@ -823,13 +823,86 @@ Pokazany przy [Decorator](#decorator).
 
 ## Type class
 
+Type class jest wzorcem wywodzącym się z Haskella, gdzie jest standardowym sposobem implementacji polimorfizmu. Jest to tzw. ad-hoc polymorphism. W tym rodzaju polimorfizmu możemy dodać funkcjonalność do klas, do których kodu źródłowego nie mamy dostępu. Najlepszy opis type class znajduje się tutaj: https://medium.com/virtuslab/typeclasses-scala-be35c0ef0ee9
+
+### Przykład
+
+```scala
+trait Show[A] {
+  def show(a: A): String
+}
+
+object Show {
+
+  def apply[A: Show]: Show[A] = implicitly[Show[A]]
+
+  object ops {
+    def show[A: Show](a: A) = Show[A].show(a)
+
+    implicit class ShowOps[A: Show](a: A) {
+      def show = Show[A].show(a)
+    }
+  }
+
+  implicit val intShow: Show[Int] =
+    int => s"int $int"
+
+  implicit val stringShow: Show[String] =
+    str => s"string $str"
+}
+```
+
 ## Lazy evaluation
+
+Opisany w [Lazy initialization](#Lazy-initialization)
 
 ## Partial functions
 
+Partial function to funkcja zdefiniowana dla pewnej dziedziny argumentów. Nie działa ona dla argumentów spoza dziedziny. Przykładem może być pierwiastek kwadratowy.
+
+### Przykład
+
+```scala
+val squareRoot: PartialFunction[Int, Double] = {
+  case a if a >= 0 => Math.sqrt(a)
+}
+```
+
 ## Implicit injection
+
+Implicit injection to niejawne przekazywanie parametrów. Przykład jego użycia przedstawiony jest w [Type class](#Type-class).
 
 ## Duck typing
 
+Duck typing jest wzorcem, który pozwala na użycie obiektów niepołączonych hierarchią jako zamiennych. Ideą jest "skoro wygląda jak kaczka i kwacze jak kaczka, to musi być to kaczka". Wzorzec ten jest częstszy w językach dynamicznych, w Scali jest raczej nieczytelny i niezalecany.
+
+### Przykład
+
+```scala
+def printSentenceParts(
+  sentence: String,
+  parser: { // Duck typing argument
+    def parse(sentence: String): Array[String]
+  }
+) = 
+  parser.parse(sentence).foreach(println)
+```
+
+Argument metody nie określa w jaki sposób parsowane jest zdanie. Może przykładowo ono być zamienione na ciąg znaków jak i wyrazów.
+
 ## Memoization
 
+Memoization to wzorzec, który pozwala na zapamiętanie poprzednio obliczonych przez program wartości. Tym sposobem nie muszą być one obliczane ponownie, oszczędzając tym sposobem cykle CPU. Najlepszym memoizingu przykładem są nieskończone strumienie, które zapamiętują cały ciąg wartości.
+
+### Przykład
+
+```scala
+lazy val primes: LazyList[Int] = 2 #:: LazyList.from(3, 2).filter(isPrime)
+
+def isPrime(value: Int) =
+  primes
+    .takeWhile(prime => prime * prime <= value)
+    .forall(prime => value % prime != 0)
+```
+
+Powyższy kod oblicza liczby pierwsze, zapamiętując każdą poprzednio obliczoną. Dzięki temu może też wykorzystać wcześniej obliczone wartości do skrócenia dalszych obliczeń.
