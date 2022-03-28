@@ -819,7 +819,7 @@ Pimp my library jest wzorcem, który jest obejściem braku mechanizmu extension 
 
 ## Stackable traits
 
-Omówione przy [Decorator](#decorator).
+Pokazany przy [Decorator](#decorator).
 
 ## Type class
 
