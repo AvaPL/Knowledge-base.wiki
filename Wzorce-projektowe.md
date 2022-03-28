@@ -712,9 +712,11 @@ val person2 = person.modify(_.address.street.name).using(_.toUpperCase)
 
 ## Cake
 
-Cake jest wzorcem, który umożliwia implementację dependency injection. Przykładowa implementacja może zawierać komponenty (klasy do wstrzyknięcia) i rejestry (zestawy klas), które następnie można wykorzystać w klasie wymagającej danych komponentów.
+Cake jest wzorcem, który umożliwia implementację dependency injection. Przykładowa implementacja może zawierać komponenty (klasy do wstrzyknięcia) i rejestry (zestawy klas), które następnie można wykorzystać w klasie wymagającej danych komponentów. Dependency injection pozwala też na proste mockowanie za pomocą cake - można utworzyć rejestr z mockami.
 
 ### Przykład
+
+https://github.com/josephguan/scala-design-patterns/tree/master/creational/cake
 
 ```scala
 // Components
@@ -805,7 +807,19 @@ bmw.drive()
 
 ## Pimp my library
 
+Pimp my library jest wzorcem, który jest obejściem braku mechanizmu extension method w Scali 2. Opiera się o niejawną konwersję, na inny obiekt będący wrapperem i dodającym brakującą funkcjonalność.
+
+### Przykład
+
+```scala
+  implicit class StringExtensions(val s: String) extends AnyVal {
+    def removeDigits: String = s.replaceAll("\\d", "")
+  }
+```
+
 ## Stackable traits
+
+Omówione przy [Decorator](#decorator).
 
 ## Type class
 
