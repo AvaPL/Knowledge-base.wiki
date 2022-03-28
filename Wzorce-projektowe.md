@@ -694,7 +694,114 @@ Opisane w: https://github.com/AvaPL/Knowledge-base/wiki/Programowanie-funkcyjne#
 
 ## Lens
 
+Lens pozwala na "zajrzenie" w zagnieżdżone pola obiektu i wykonanie jego kopii zmodyfikowanej jedynie o te pola. Przykładem implementacji jest ta z [Monocle](https://www.optics.dev/Monocle/docs/optics/lens) lub [Quicklens](https://github.com/softwaremill/quicklens).
+
+### Przykład
+
+```scala
+import com.softwaremill.quicklens._
+
+case class Street(name: String)
+case class Address(street: Street)
+case class Person(address: Address, age: Int)
+
+val person = Person(Address(Street("1 Functional Rd.")), 35)
+
+val person2 = person.modify(_.address.street.name).using(_.toUpperCase)
+```
+
 ## Cake
+
+Cake jest wzorcem, który umożliwia implementację dependency injection. Przykładowa implementacja może zawierać komponenty (klasy do wstrzyknięcia) i rejestry (zestawy klas), które następnie można wykorzystać w klasie wymagającej danych komponentów.
+
+### Przykład
+
+```scala
+// Components
+
+trait EngineComponent {
+
+  val engine: Engine
+
+  trait Engine {
+    def start(): Unit
+  }
+
+  class V6Engine extends Engine {
+    override def start(): Unit = println("Vroom Vroom Vroom... V6 Engine started.")
+  }
+
+  class V8Engine extends Engine {
+    override def start(): Unit = println("Vroom Vroom Vroom... V8 Engine started.")
+  }
+}
+
+trait WheelComponent {
+
+  val wheel: Wheel
+
+  trait Wheel {
+    def rotate(): Unit
+  }
+
+  class MichelinWheel extends Wheel {
+    override def rotate(): Unit = println("Michelin wheel rotated.")
+  }
+
+  class DunlopWheel extends Wheel {
+    override def rotate(): Unit = println("Dunlop wheel rotated.")
+  }
+}
+
+trait BrandComponent {
+
+  val brand: Brand
+
+  trait Brand {
+    def light(): Unit
+  }
+
+  class AudiBrand extends Brand {
+    override def light(): Unit = println("I am Audi.")
+  }
+
+  class BMWBrand extends Brand {
+    override def light(): Unit = println("I am BMW.")
+  }
+}
+
+// Registries 
+
+trait AudiCarComponentRegistry extends EngineComponent with WheelComponent with BrandComponent {
+  override val engine: Engine = new V6Engine()
+  override val wheel: Wheel = new DunlopWheel()
+  override val brand: Brand = new AudiBrand()
+}
+
+trait BMWCarComponentRegistry extends EngineComponent with WheelComponent with BrandComponent {
+  override val engine: Engine = new V8Engine()
+  override val wheel: Wheel = new MichelinWheel()
+  override val brand: Brand = new BMWBrand()
+}
+
+// Class that requires injection
+abstract class Car {
+  this: EngineComponent with WheelComponent with BrandComponent =>
+
+  def drive(): Unit = {
+    brand.light()
+    engine.start()
+    wheel.rotate()
+  }
+}
+
+// Usage
+val audi = new Car with AudiCarComponentRegistry
+audi.drive()
+
+val bmw = new Car with BMWCarComponentRegistry
+bmw.drive()
+```
 
 ## Pimp my library
 
